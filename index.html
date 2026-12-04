@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5 Famous Dishes</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+      background: #1a1a2e;
+      color: #eee;
+      min-height: 100vh;
+    }
+
+    /* ── Header ── */
+    header {
+      text-align: center;
+      padding: 50px 20px 30px;
+    }
+    header h1 {
+      font-size: 2.4rem;
+      font-weight: 800;
+      letter-spacing: -.02em;
+      color: #fff;
+    }
+    header p {
+      margin-top: 8px;
+      color: #aaa;
+      font-size: 1rem;
+    }
+
+    /* ── Dish cards grid ── */
+    .dishes {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 22px;
+      padding: 10px 30px 50px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .dish-card {
+      background: #16213e;
+      border: 2px solid #0f3460;
+      border-radius: 16px;
+      width: 180px;
+      cursor: pointer;
+      text-align: center;
+      padding: 28px 16px 22px;
+      transition: transform .2s, border-color .2s, box-shadow .2s;
+      user-select: none;
+    }
+    .dish-card:hover {
+      transform: translateY(-6px);
+      border-color: #e94560;
+      box-shadow: 0 8px 30px rgba(233,69,96,.3);
+    }
+    .dish-card.active {
+      border-color: #e94560;
+      background: #1f1f3a;
+      box-shadow: 0 0 0 3px rgba(233,69,96,.25);
+    }
+    .dish-card .emoji {
+      font-size: 3.2rem;
+      display: block;
+      margin-bottom: 12px;
+    }
+    .dish-card .name {
+      font-size: .95rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .dish-card .country {
+      font-size: .78rem;
+      color: #aaa;
+      margin-top: 4px;
+    }
+
+    /* ── Ingredient panel ── */
+    #panel {
+      display: none;
+      max-width: 680px;
+      margin: 0 auto 60px;
+      background: #16213e;
+      border: 2px solid #e94560;
+      border-radius: 18px;
+      overflow: hidden;
+      animation: slideIn .3s ease;
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel-header {
+      background: #e94560;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .panel-header .big-emoji { font-size: 2.4rem; }
+    .panel-header h2 { font-size: 1.3rem; font-weight: 800; color: #fff; }
+    .panel-header .origin { font-size: .82rem; color: rgba(255,255,255,.75); margin-top: 2px; }
+
+    .panel-body { padding: 24px; }
+    .panel-body h3 {
+      font-size: .78rem;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: #e94560;
+      margin-bottom: 14px;
+    }
+
+    .ingredients-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 500px) {
+      .ingredients-list { grid-template-columns: 1fr; }
+    }
+    .ingredients-list li {
+      background: #0f3460;
+      border-radius: 8px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: .9rem;
+    }
+    .ingredients-list li .dot {
+      width: 8px; height: 8px;
+      background: #e94560;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .desc {
+      margin-top: 20px;
+      font-size: .88rem;
+      color: #aaa;
+      line-height: 1.65;
+      border-top: 1px solid #0f3460;
+      padding-top: 16px;
+    }
+
+    /* ── Close button ── */
+    .close-btn {
+      display: block;
+      margin: 0 24px 24px auto;
+      background: none;
+      border: 1px solid #444;
+      color: #aaa;
+      border-radius: 8px;
+      padding: 7px 16px;
+      cursor: pointer;
+      font-size: .85rem;
+      transition: border-color .15s, color .15s;
+      width: fit-content;
+    }
+    .close-btn:hover { border-color: #e94560; color: #e94560; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🍽️ 5 Famous Dishes</h1>
+  <p>Click a dish to see its ingredients</p>
+</header>
+
+<div class="dishes">
+  <div class="dish-card" onclick="showDish('pizza')">
+    <span class="emoji">🍕</span>
+    <div class="name">Margherita Pizza</div>
+    <div class="country">🇮🇹 Italy</div>
+  </div>
+  <div class="dish-card" onclick="showDish('sushi')">
+    <span class="emoji">🍣</span>
+    <div class="name">Sushi</div>
+    <div class="country">🇯🇵 Japan</div>
+  </div>
+  <div class="dish-card" onclick="showDish('tacos')">
+    <span class="emoji">🌮</span>
+    <div class="name">Tacos al Pastor</div>
+    <div class="country">🇲🇽 Mexico</div>
+  </div>
+  <div class="dish-card" onclick="showDish('biryani')">
+    <span class="emoji">🍛</span>
+    <div class="name">Chicken Biryani</div>
+    <div class="country">🇮🇳 India</div>
+  </div>
+  <div class="dish-card" onclick="showDish('croissant')">
+    <span class="emoji">🥐</span>
+    <div class="name">Croissant</div>
+    <div class="country">🇫🇷 France</div>
+  </div>
+</div>
+
+<!-- Ingredient panel -->
+<div id="panel">
+  <div class="panel-header">
+    <span class="big-emoji" id="panel-emoji"></span>
+    <div>
+      <h2 id="panel-name"></h2>
+      <div class="origin" id="panel-origin"></div>
+    </div>
+  </div>
+  <div class="panel-body">
+    <h3>Ingredients</h3>
+    <ul class="ingredients-list" id="panel-ingredients"></ul>
+    <p class="desc" id="panel-desc"></p>
+  </div>
+  <button class="close-btn" onclick="closePanel()">✕ Close</button>
+</div>
+
+<script>
+  const DISHES = {
+    pizza: {
+      emoji: '🍕',
+      name: 'Margherita Pizza',
+      origin: '🇮🇹 Naples, Italy',
+      ingredients: [
+        'Pizza dough', 'San Marzano tomatoes', 'Fresh mozzarella',
+        'Fresh basil leaves', 'Extra virgin olive oil', 'Sea salt',
+        'Black pepper', 'Garlic (optional)'
+      ],
+      desc: 'The Margherita pizza was created in 1889 in honour of Queen Margherita of Savoy. Its three toppings — red tomato, white mozzarella, and green basil — represent the colours of the Italian flag.'
+    },
+    sushi: {
+      emoji: '🍣',
+      name: 'Sushi',
+      origin: '🇯🇵 Tokyo, Japan',
+      ingredients: [
+        'Sushi rice', 'Rice vinegar', 'Sugar & salt',
+        'Nori (seaweed sheets)', 'Fresh salmon or tuna',
+        'Avocado', 'Cucumber', 'Soy sauce',
+        'Wasabi', 'Pickled ginger'
+      ],
+      desc: 'Sushi dates back to the 8th century as a way to preserve fish in fermented rice. Modern nigiri and maki rolls became popular in 19th-century Edo (Tokyo) and are now enjoyed worldwide.'
+    },
+    tacos: {
+      emoji: '🌮',
+      name: 'Tacos al Pastor',
+      origin: '🇲🇽 Mexico City, Mexico',
+      ingredients: [
+        'Corn tortillas', 'Pork shoulder', 'Dried guajillo chillies',
+        'Dried ancho chillies', 'Pineapple', 'White onion',
+        'Fresh cilantro', 'Achiote paste',
+        'White vinegar', 'Lime'
+      ],
+      desc: 'Tacos al Pastor were inspired by Lebanese immigrants who brought shawarma to Mexico in the early 20th century. The pork is marinated in dried chillies and achiote, then slow-cooked on a vertical spit.'
+    },
+    biryani: {
+      emoji: '🍛',
+      name: 'Chicken Biryani',
+      origin: '🇮🇳 Hyderabad, India',
+      ingredients: [
+        'Basmati rice', 'Chicken pieces', 'Yoghurt',
+        'Onions', 'Tomatoes', 'Ghee',
+        'Whole spices (cardamom, cloves, cinnamon)',
+        'Biryani masala', 'Saffron & warm milk',
+        'Fresh mint & coriander', 'Ginger-garlic paste'
+      ],
+      desc: 'Biryani is a layered rice dish with roots in Persia, brought to India by Mughal emperors. The Hyderabadi dum biryani is cooked in a sealed pot (dum) so the meat and rice steam together, absorbing all the spices.'
+    },
+    croissant: {
+      emoji: '🥐',
+      name: 'Croissant',
+      origin: '🇫🇷 Paris, France',
+      ingredients: [
+        'All-purpose flour', 'Unsalted butter (for lamination)',
+        'Whole milk', 'Fresh yeast',
+        'Sugar', 'Salt',
+        'Egg (for egg wash)'
+      ],
+      desc: 'The croissant evolved from the Austrian kipferl after Viennese bakers opened shops in Paris in the 1830s. Its signature flakiness comes from lamination — folding cold butter into the dough repeatedly to create hundreds of thin layers.'
+    }
+  };
+
+  let activeCard = null;
+
+  function showDish(key) {
+    const dish = DISHES[key];
+
+    // Update active card highlight
+    document.querySelectorAll('.dish-card').forEach(c => c.classList.remove('active'));
+    event.currentTarget.classList.add('active');
+    activeCard = key;
+
+    // Fill panel
+    document.getElementById('panel-emoji').textContent      = dish.emoji;
+    document.getElementById('panel-name').textContent       = dish.name;
+    document.getElementById('panel-origin').textContent     = dish.origin;
+    document.getElementById('panel-desc').textContent       = dish.desc;
+
+    const ul = document.getElementById('panel-ingredients');
+    ul.innerHTML = dish.ingredients.map(ing =>
+      `<li><span class="dot"></span>${ing}</li>`
+    ).join('');
+
+    // Show panel with animation
+    const panel = document.getElementById('panel');
+    panel.style.display = 'block';
+    // Re-trigger animation
+    panel.style.animation = 'none';
+    panel.offsetHeight; // force reflow
+    panel.style.animation = '';
+
+    // Scroll to panel
+    panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function closePanel() {
+    document.getElementById('panel').style.display = 'none';
+    document.querySelectorAll('.dish-card').forEach(c => c.classList.remove('active'));
+    activeCard = null;
+  }
+</script>
+</body>
+</html>
